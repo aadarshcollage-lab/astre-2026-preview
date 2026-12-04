@@ -93,11 +93,140 @@
       font-weight: bold;
       margin-top: 15px;
     }
+    /* ASTRE 2026 PREMIUM APP WELCOME SCREEN */
+
+#astreWelcome {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #08182f, #102746, #1c5792);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 420px;
+  animation: astreWelcomeFade 1.2s ease;
+}
+
+.welcome-logo {
+  width: 135px;
+  height: 135px;
+  object-fit: contain;
+  background: white;
+  padding: 7px;
+  border: 3px solid #d6ae59;
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(214,174,89,0.3);
+}
+
+.welcome-content h2 {
+  font-size: 21px;
+  letter-spacing: 2px;
+  margin: 25px 0 12px;
+}
+
+.welcome-content .gold-line {
+  width: 75px;
+  height: 3px;
+  background: #d6ae59;
+  margin: 18px auto;
+}
+
+.welcome-content h1 {
+  color: #e8c77e;
+  font-size: 42px;
+  letter-spacing: 4px;
+  margin: 20px 0;
+}
+
+.welcome-content p {
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.welcome-content span {
+  display: block;
+  color: #e8c77e;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+.welcome-content button {
+  margin-top: 28px;
+  padding: 15px 25px;
+  border: 2px solid #d6ae59;
+  border-radius: 30px;
+  background: #d6ae59;
+  color: #102746;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.welcome-loader {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(255,255,255,0.25);
+  border-top-color: #d6ae59;
+  border-radius: 50%;
+  margin: 25px auto 0;
+  animation: astreSpin 1s linear infinite;
+}
+
+@keyframes astreSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes astreWelcomeFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:400px) {
+  .welcome-content h2 { font-size: 17px; }
+  .welcome-content h1 { font-size: 34px; }
+}
   </style>
 </head>
 
 <body>
+<!-- ASTRE 2026 PREMIUM APP WELCOME SCREEN -->
 
+<div id="astreWelcome">
+
+  <div class="welcome-content">
+
+    <img
+      src="https://raw.githubusercontent.com/aadarshcollage-lab/astre-2026-preview/main/aadarsh_college_favicon_transparent.png"
+      class="welcome-logo"
+      alt="Aadarsh Junior College Logo">
+
+    <h2>AADARSH JUNIOR COLLEGE</h2>
+
+    <div class="gold-line"></div>
+
+    <h1>ASTRE – 2026</h1>
+
+    <p>IDENTIFY TALENT • INSPIRE EXCELLENCE</p>
+
+    <div class="welcome-loader"></div>
+
+    <span>WELCOME TO ASTRE 2026</span>
+
+    <button onclick="openAstreWebsite()">
+      CONTINUE TO ASTRE 2026
+    </button>
+
+  </div>
+
+</div>
   <div class="card">
 
     <img
@@ -119,6 +248,31 @@
     </a>
 
   </div>
+<script>
 
+/* ASTRE 2026 APP NAVIGATION */
+
+const ASTRE_WEBSITE_URL =
+"https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
+
+function openAstreWebsite() {
+
+  window.location.href = ASTRE_WEBSITE_URL;
+
+}
+
+/* AUTOMATIC WELCOME SCREEN */
+
+window.addEventListener("load", function() {
+
+  setTimeout(function() {
+
+    openAstreWebsite();
+
+  }, 3000);
+
+});
+
+</script>
 </body>
 </html>
