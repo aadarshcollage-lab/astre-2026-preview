@@ -1,69 +1,42 @@
 
-const CACHE_NAME = "astre-2026-v1";
-
-const APP_FILES = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
-];
-
-// INSTALL
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(APP_FILES);
-    })
-  );
-
-  self.skipWaiting();
-});
-
-// ACTIVATE
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      );
-    })
-  );
-
-  self.clients.claim();
-});
-
-// FETCH
-self.addEventListener("fetch", event => {
-
-  const request = event.request;
-
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  // Do not intercept Google Apps Script requests
-  if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    fetch(request)
-      .then(response => {
-
-        if (response && response.ok) {
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
-        }
-
-        return response;
-      })
-      .catch(() => {
-        return caches.match(request);
-      })
-  );
-
-});
+{
+  "id": "./",
+  "name": "ASTRE 2026 - Aadarsh Junior College",
+  "short_name": "ASTRE 2026",
+  "description": "Aadarsh Junior College Student Talent Recognition Examination",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#102746",
+  "screenshots": [
+    {
+      "src": "./screenshots/astre-mobile.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "ASTRE 2026 Student App"
+    },
+    {
+      "src": "./screenshots/astre-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "ASTRE 2026 Official College App"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
