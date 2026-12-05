@@ -349,6 +349,24 @@
     <button onclick="openAstreWebsite()">
       CONTINUE TO ASTRE 2026
     </button>
+    
+<button
+  id="astreInstallBtn"
+  style="
+    display:none;
+    margin:15px auto;
+    padding:15px 30px;
+    background:#d6ae59;
+    color:#102746;
+    border:2px solid #fff;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+  ">
+  ⬇ INSTALL ASTRE 2026
+</button>
+
   </div>
 </div>
 <!-- ASTRE OFFICIAL APP HOME SCREEN -->
@@ -638,5 +656,61 @@ function showAstreMore() {
   setAstreActiveNav('navMore');
 }
 </script>
+  
+<script>
+let astreInstallPrompt = null;
+
+const astreInstallBtn =
+  document.getElementById('astreInstallBtn');
+
+// Browser Install Event
+window.addEventListener('beforeinstallprompt', function(event) {
+
+  event.preventDefault();
+
+  astreInstallPrompt = event;
+
+  if (astreInstallBtn) {
+    astreInstallBtn.style.display = 'block';
+  }
+
+});
+
+// Install Button Click
+if (astreInstallBtn) {
+
+  astreInstallBtn.addEventListener('click', async function() {
+
+    if (!astreInstallPrompt) {
+      alert('ASTRE App installation is not available right now. Please use Chrome.');
+      return;
+    }
+
+    astreInstallPrompt.prompt();
+
+    const result = await astreInstallPrompt.userChoice;
+
+    console.log('ASTRE Install Result:', result.outcome);
+
+    astreInstallPrompt = null;
+
+    astreInstallBtn.style.display = 'none';
+
+  });
+
+}
+
+// Installation Completed
+window.addEventListener('appinstalled', function() {
+
+  console.log('ASTRE 2026 App Installed Successfully');
+
+  if (astreInstallBtn) {
+    astreInstallBtn.style.display = 'none';
+  }
+
+});
+</script>
+
 </body>
 </html>
