@@ -300,13 +300,25 @@
   color: #102746;
   font-size: 11px;
 }
+/* ACTIVE BOTTOM NAVIGATION */
 
+.astre-bottom-nav .nav-item.active {
+  color: #d5a83c;
+  font-weight: bold;
+}
+
+.astre-bottom-nav .nav-item.active span {
+  transform: scale(1.15);
+}
 .astre-bottom-nav span {
   display: block;
   font-size: 21px;
   margin-bottom: 4px;
 }
-
+#astreAppHome {
+  padding-bottom: 75px;
+  box-sizing: border-box;
+}
   </style>
 </head>
 
@@ -447,24 +459,59 @@
   </div>
 
   
+<!-- ASTRE MORE SCREEN -->
+
+<div id="astreMoreScreen" style="display:none; padding:22px 16px;">
+
+  <h3 style="color:#102746;">☰ MORE</h3>
+
+  <div class="astre-service-card"
+       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=contact'"
+       style="cursor:pointer;">
+
+    <div class="service-icon">☎️</div>
+    <h4>College Contact Details</h4>
+
+  </div>
+
+  <div class="astre-service-card"
+       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=about'"
+       style="cursor:pointer;">
+
+    <div class="service-icon">🏫</div>
+    <h4>About Aadarsh Junior College</h4>
+
+  </div>
+
+  <div class="astre-service-card"
+       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=faq'"
+       style="cursor:pointer;">
+
+    <div class="service-icon">❓</div>
+    <h4>Frequently Asked Questions</h4>
+
+  </div>
+
+</div>
+
 <div class="astre-bottom-nav">
 
-  <div id="navHome" onclick="showAstreAppHome()" style="cursor:pointer;">
+  <div id="navHome" class="nav-item" onclick="showAstreAppHome()" style="cursor:pointer;">
     <span>🏠</span>
     Home
   </div>
 
-  <div id="navServices" onclick="showAstreServices()" style="cursor:pointer;">
+  <div id="navServices" class="nav-item" onclick="showAstreServices()" style="cursor:pointer;">
     <span>📚</span>
     Services
   </div>
 
-  <div id="navResults" onclick="showAstreResults()" style="cursor:pointer;">
+  <div id="navResults" class="nav-item" onclick="showAstreResults()" style="cursor:pointer;">
     <span>🏆</span>
     Results
   </div>
 
-  <div id="navMore" onclick="showAstreMore()" style="cursor:pointer;">
+  <div id="navMore" class="nav-item" onclick="showAstreMore()" style="cursor:pointer;">
     <span>☰</span>
     More
   </div>
@@ -488,7 +535,16 @@ function openAstreWebsite() {
 
 }
 
+function setAstreActiveNav(activeId) {
 
+  document.querySelectorAll('.astre-bottom-nav .nav-item')
+    .forEach(function(item) {
+      item.classList.remove('active');
+    });
+
+  document.getElementById(activeId).classList.add('active');
+
+}
 /* ASTRE APP HOME NAVIGATION */
 
 function showAstreAppHome() {
@@ -497,10 +553,18 @@ function showAstreAppHome() {
 
   document.getElementById('astreAppHome').style.display = 'block';
 
+  document.getElementById('astreHomeScreen').style.display = 'block';
+
+  document.getElementById('astreServicesScreen').style.display = 'block';
+
+  document.getElementById('astreResultsScreen').style.display = 'none';
+
+  document.getElementById('astreMoreScreen').style.display = 'none';
+
   document.querySelector('.card').style.display = 'none';
 
 }
-
+setAstreActiveNav('navHome');
 </script>
   <script>
 if ('serviceWorker' in navigator) {
@@ -518,21 +582,61 @@ if ('serviceWorker' in navigator) {
 /* ASTRE BOTTOM NAVIGATION */
 
 function showAstreServices() {
+
+  document.getElementById('astreWelcome').style.display = 'none';
+
   document.getElementById('astreAppHome').style.display = 'block';
 
-  document.querySelector('.astre-services').scrollIntoView({
-    behavior: 'smooth'
-  });
+  document.getElementById('astreHomeScreen').style.display = 'none';
+
+  document.getElementById('astreServicesScreen').style.display = 'block';
+
+  document.getElementById('astreResultsScreen').style.display = 'none';
+
+  document.getElementById('astreMoreScreen').style.display = 'none';
+
+  document.querySelector('.card').style.display = 'none';
+
+  setAstreActiveNav('navServices');
 }
 
 function showAstreResults() {
-  window.location.href = ASTRE_WEBSITE_URL + '?page=results';
+
+  document.getElementById('astreWelcome').style.display = 'none';
+
+  document.getElementById('astreAppHome').style.display = 'block';
+
+  document.getElementById('astreHomeScreen').style.display = 'none';
+
+  document.getElementById('astreServicesScreen').style.display = 'none';
+
+  document.getElementById('astreResultsScreen').style.display = 'block';
+  
+  document.getElementById('astreMoreScreen').style.display = 'none';
+ 
+  document.querySelector('.card').style.display = 'none';
+
+  setAstreActiveNav('navResults');
 }
 
 function showAstreMore() {
-  window.location.href = ASTRE_WEBSITE_URL + '?page=contact';
+
+  document.getElementById('astreWelcome').style.display = 'none';
+
+  document.getElementById('astreAppHome').style.display = 'block';
+
+  document.getElementById('astreHomeScreen').style.display = 'none';
+
+  document.getElementById('astreServicesScreen').style.display = 'none';
+
+  document.getElementById('astreResultsScreen').style.display = 'none';
+
+  document.getElementById('astreMoreScreen').style.display = 'block';
+
+  document.querySelector('.card').style.display = 'none';
+
+  setAstreActiveNav('navMore');
 }
-    
 </script>
 </body>
 </html>
