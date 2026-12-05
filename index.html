@@ -197,6 +197,116 @@
   .welcome-content h2 { font-size: 17px; }
   .welcome-content h1 { font-size: 34px; }
 }
+    
+/* =================================
+   ASTRE OFFICIAL APP HOME SCREEN
+================================= */
+
+#astreAppHome {
+  display: none;
+  min-height: 100vh;
+  background: #f4f6fa;
+  padding-bottom: 85px;
+  text-align: left;
+}
+
+.astre-app-header {
+  background: linear-gradient(135deg, #08182f, #102746);
+  color: white;
+  padding: 25px 20px 30px;
+  text-align: center;
+  border-radius: 0 0 25px 25px;
+}
+
+.astre-app-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2px solid #d6ae59;
+}
+
+.astre-app-header h2 {
+  color: white;
+  font-size: 19px;
+  margin: 12px 0 5px;
+}
+
+.astre-app-header h1 {
+  color: #e8c77e;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.astre-app-header p {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.astre-services {
+  padding: 22px 16px;
+}
+
+.astre-services h3 {
+  color: #102746;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.astre-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.astre-service-card {
+  background: white;
+  border-radius: 15px;
+  padding: 22px 10px;
+  text-align: center;
+  box-shadow: 0 3px 15px rgba(16,39,70,0.08);
+  border: 1px solid #e8edf4;
+}
+
+.astre-service-card .service-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.astre-service-card h4 {
+  color: #102746;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.astre-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 12px 5px;
+  box-shadow: 0 -3px 15px rgba(0,0,0,0.10);
+  z-index: 999;
+}
+
+.astre-bottom-nav div {
+  text-align: center;
+  color: #102746;
+  font-size: 11px;
+}
+
+.astre-bottom-nav span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
   </style>
 </head>
 
@@ -227,41 +337,167 @@
     <button onclick="openAstreWebsite()">
       CONTINUE TO ASTRE 2026
     </button>
+  </div>
+</div>
+<!-- ASTRE OFFICIAL APP HOME SCREEN -->
+
+<div id="astreAppHome">
+
+  <div class="astre-app-header" id="astreHomeScreen">
+
+    <img
+      src="https://raw.githubusercontent.com/aadarshcollage-lab/astre-2026-preview/main/aadarsh_college_favicon_transparent.png"
+      class="astre-app-logo"
+      alt="Aadarsh Junior College Logo">
+
+    <h2>AADARSH JUNIOR COLLEGE</h2>
+
+    <h1>ASTRE 2026</h1>
+
+    <p>IDENTIFY TALENT • INSPIRE EXCELLENCE</p>
+
+    <p>OFFICIAL STUDENT APPLICATION</p>
+
+  </div>
+
+<!-- ASTRE RESULTS SCREEN -->
+
+<div id="astreResultsScreen" style="display:none; padding:22px 16px;">
+
+  <h3 style="color:#102746;">🏆 EXAM RESULTS</h3>
+
+  <div class="astre-service-card"
+       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=results'"
+       style="cursor:pointer;">
+
+    <div class="service-icon">🏆</div>
+
+    <h4>ASTRE 2026 – Stage 1 Results</h4>
+
+    <p>Check your examination results here.</p>
 
   </div>
 
 </div>
-  <div class="card">
 
-    <img
-      class="logo"
-      src="https://raw.githubusercontent.com/aadarshcollage-lab/astre-2026-preview/main/aadarsh_college_favicon_transparent.png"
-      alt="Aadarsh Junior College Logo">
+  <div class="astre-services" id="astreServicesScreen">
 
-    <h1>AADARSH JUNIOR COLLEGE</h1>
+    <h3>STUDENT SERVICES</h3>
 
-    <h2>ASTRE – 2026</h2>
+    <div class="astre-service-grid">
 
-    <p>
-      Official Entrance Test Registration Website.
-      Welcome to Aadarsh Junior College.
-    </p>
+      
+<div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=registration'"
+     style="cursor:pointer;">
 
-    <a href="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec">
-      VISIT ASTRE OFFICIAL WEBSITE
-    </a>
+  <div class="service-icon">📝</div>
+  <h4>Registration</h4>
+
+</div>
+
+
+     <div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=status'"
+     style="cursor:pointer;">
+
+  <div class="service-icon">📋</div>
+  <h4>Application Status</h4>
+
+</div>
+
+      <div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=hallticket'"
+     style="cursor:pointer;">
+
+  <div class="service-icon">🎫</div>
+  <h4>Hall Ticket</h4>
+
+</div>
+
+      <div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=results'"
+     style="cursor:pointer;">
+
+  <div class="service-icon">🏆</div>
+  <h4>Exam Results</h4>
+
+</div>
+
+      <div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=scholarships'"
+     style="cursor:pointer;">
+
+  <div class="service-icon">🎓</div>
+  <h4>Scholarships</h4>
+
+</div>
+
+     <div class="astre-service-card"
+     onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=contact'"
+     style="cursor:pointer;">
+
+  <div class="service-icon">☎️</div>
+  <h4>Contact College</h4>
+
+</div>
+
+    </div>
 
   </div>
+
+  
+<div class="astre-bottom-nav">
+
+  <div id="navHome" onclick="showAstreAppHome()" style="cursor:pointer;">
+    <span>🏠</span>
+    Home
+  </div>
+
+  <div id="navServices" onclick="showAstreServices()" style="cursor:pointer;">
+    <span>📚</span>
+    Services
+  </div>
+
+  <div id="navResults" onclick="showAstreResults()" style="cursor:pointer;">
+    <span>🏆</span>
+    Results
+  </div>
+
+  <div id="navMore" onclick="showAstreMore()" style="cursor:pointer;">
+    <span>☰</span>
+    More
+  </div>
+
+</div>
 <script>
 
-/* ASTRE 2026 APP NAVIGATION */
+/* ASTRE 2026 APP IGATION */
 
 const ASTRE_WEBSITE_URL =
 "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
 
+
 function openAstreWebsite() {
 
-  window.location.href = ASTRE_WEBSITE_URL;
+  document.getElementById('astreWelcome').style.display = 'none';
+
+  document.getElementById('astreAppHome').style.display = 'block';
+
+  document.querySelector('.card').style.display = 'none';
+
+}
+
+
+/* ASTRE APP HOME NAVIGATION */
+
+function showAstreAppHome() {
+
+  document.getElementById('astreWelcome').style.display = 'none';
+
+  document.getElementById('astreAppHome').style.display = 'block';
+
+  document.querySelector('.card').style.display = 'none';
 
 }
 
@@ -278,6 +514,25 @@ if ('serviceWorker' in navigator) {
       });
   });
 }
+
+/* ASTRE BOTTOM NAVIGATION */
+
+function showAstreServices() {
+  document.getElementById('astreAppHome').style.display = 'block';
+
+  document.querySelector('.astre-services').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function showAstreResults() {
+  window.location.href = ASTRE_WEBSITE_URL + '?page=results';
+}
+
+function showAstreMore() {
+  window.location.href = ASTRE_WEBSITE_URL + '?page=contact';
+}
+    
 </script>
 </body>
 </html>
