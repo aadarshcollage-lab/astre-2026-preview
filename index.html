@@ -719,6 +719,33 @@ window.addEventListener('appinstalled', function() {
   }
 
 });
+  
+function openAstrePage(page) {
+
+  const loader = document.createElement('div');
+
+  loader.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  `;
+
+  loader.innerHTML = `
+    <h2 style="color:#102746;">AADARSH JUNIOR COLLEGE</h2>
+    <p style="color:#d5a83c;">Loading ASTRE 2026...</p>
+  `;
+
+  document.body.appendChild(loader);
+
+  window.location.href =
+    ASTRE_WEBSITE_URL + '?page=' + encodeURIComponent(page);
+}
+
 </script>
 
 </body>
