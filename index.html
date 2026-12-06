@@ -303,12 +303,16 @@
 /* ACTIVE BOTTOM NAVIGATION */
 
 .astre-bottom-nav .nav-item.active {
-  color: #d5a83c;
+  color: #d5a83c !important;
   font-weight: bold;
+  background: rgba(213, 168, 60, 0.12);
+  border-radius: 12px;
 }
 
 .astre-bottom-nav .nav-item.active span {
-  transform: scale(1.15);
+  transform: scale(1.2);
+  color: #d5a83c !important;
+  transition: 0.25s ease;
 }
 .astre-bottom-nav span {
   display: block;
@@ -539,28 +543,35 @@
 
 <div class="astre-bottom-nav">
 
-  <div id="navHome" class="nav-item" onclick="showAstreAppHome()" style="cursor:pointer;">
+  <div id="navHome" class="nav-item active"
+       onclick="setAstreActiveNav('navHome'); showAstreAppHome();"
+       style="cursor:pointer;">
     <span>🏠</span>
     Home
   </div>
 
-  <div id="navServices" class="nav-item" onclick="showAstreServices()" style="cursor:pointer;">
+  <div id="navServices" class="nav-item"
+       onclick="setAstreActiveNav('navServices'); showAstreServices();"
+       style="cursor:pointer;">
     <span>📚</span>
     Services
   </div>
 
-  <div id="navResults" class="nav-item" onclick="showAstreResults()" style="cursor:pointer;">
+  <div id="navResults" class="nav-item"
+       onclick="setAstreActiveNav('navResults'); showAstreResults();"
+       style="cursor:pointer;">
     <span>🏆</span>
     Results
   </div>
 
-  <div id="navMore" class="nav-item" onclick="showAstreMore()" style="cursor:pointer;">
+  <div id="navMore" class="nav-item"
+       onclick="setAstreActiveNav('navMore'); showAstreMore();"
+       style="cursor:pointer;">
     <span>☰</span>
     More
   </div>
 
-</div>
-<script>
+</div><script>
 
 /* ASTRE 2026 APP IGATION */
 
