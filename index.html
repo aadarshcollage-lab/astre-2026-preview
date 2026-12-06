@@ -726,6 +726,7 @@ window.addEventListener('appinstalled', function() {
 });
   
 
+
 function openAstrePage(page) {
 
   const loader = document.createElement('div');
@@ -750,7 +751,20 @@ function openAstrePage(page) {
 
   document.body.appendChild(loader);
 
-  // REMOVE LOADER WHEN USER RETURNS TO APP
+  // REMOVE LOADER BEFORE LEAVING THIS PAGE
+  window.addEventListener('pagehide', function() {
+
+    const oldLoader = document.getElementById(
+      'astreNavigationLoader'
+    );
+
+    if (oldLoader) {
+      oldLoader.remove();
+    }
+
+  });
+
+  // CLEANUP WHEN PAGE IS RESTORED
   window.addEventListener('pageshow', function() {
 
     const oldLoader = document.getElementById(
@@ -761,12 +775,13 @@ function openAstrePage(page) {
       oldLoader.remove();
     }
 
-  }, { once: true });
+  });
 
   window.location.href =
     ASTRE_WEBSITE_URL + '?page=' + encodeURIComponent(page);
 
 }
+
 
 </script>
 
