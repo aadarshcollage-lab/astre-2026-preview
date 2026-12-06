@@ -390,6 +390,7 @@
 
   </div>
 
+
 <!-- ASTRE RESULTS SCREEN -->
 
 <div id="astreResultsScreen" style="display:none; padding:22px 16px;">
@@ -397,7 +398,7 @@
   <h3 style="color:#102746;">🏆 EXAM RESULTS</h3>
 
   <div class="astre-service-card"
-       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=results'"
+       onclick="openAstrePage('results')"
        style="cursor:pointer;">
 
     <div class="service-icon">🏆</div>
@@ -410,6 +411,7 @@
 
 </div>
 
+
   <div class="astre-services" id="astreServicesScreen">
 
     <h3>STUDENT SERVICES</h3>
@@ -418,8 +420,9 @@
 
       
 
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=registration', '_blank')"
+     onclick="openAstrePage('registration')"
      style="cursor:pointer;">
 
   <div class="service-icon">📝</div>
@@ -428,9 +431,11 @@
 </div>
 
 
+
      
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=status', '_blank')"
+     onclick="openAstrePage('status')"
      style="cursor:pointer;">
 
   <div class="service-icon">📋</div>
@@ -439,9 +444,11 @@
 </div>
 
 
+
       
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=hallticket', '_blank')"
+     onclick="openAstrePage('hallticket')"
      style="cursor:pointer;">
 
   <div class="service-icon">🎫</div>
@@ -450,9 +457,11 @@
 </div>
 
 
+
       
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=results', '_blank')"
+     onclick="openAstrePage('results')"
      style="cursor:pointer;">
 
   <div class="service-icon">🏆</div>
@@ -462,8 +471,9 @@
 
 
       
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=scholarships', '_blank')"
+     onclick="openAstrePage('scholarships')"
      style="cursor:pointer;">
 
   <div class="service-icon">🎓</div>
@@ -472,9 +482,11 @@
 </div>
 
 
+
      
+
 <div class="astre-service-card"
-     onclick="window.open(ASTRE_WEBSITE_URL + '?page=contact', '_blank')"
+     onclick="openAstrePage('contact')"
      style="cursor:pointer;">
 
   <div class="service-icon">☎️</div>
@@ -492,27 +504,31 @@
 
   <h3 style="color:#102746;">☰ MORE</h3>
 
-  <div class="astre-service-card"
-       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=contact'"
-       style="cursor:pointer;">
+  
+<div class="astre-service-card"
+     onclick="openAstrePage('contact')"
+     style="cursor:pointer;">
 
     <div class="service-icon">☎️</div>
     <h4>College Contact Details</h4>
 
   </div>
 
-  <div class="astre-service-card"
-       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=about'"
-       style="cursor:pointer;">
+  
+<div class="astre-service-card"
+     onclick="openAstrePage('about')"
+     style="cursor:pointer;">
+
 
     <div class="service-icon">🏫</div>
     <h4>About Aadarsh Junior College</h4>
 
   </div>
 
-  <div class="astre-service-card"
-       onclick="window.location.href=ASTRE_WEBSITE_URL + '?page=faq'"
-       style="cursor:pointer;">
+  
+<div class="astre-service-card"
+     onclick="openAstrePage('faq')"
+     style="cursor:pointer;">
 
     <div class="service-icon">❓</div>
     <h4>Frequently Asked Questions</h4>
@@ -574,6 +590,7 @@ function setAstreActiveNav(activeId) {
 }
 /* ASTRE APP HOME NAVIGATION */
 
+
 function showAstreAppHome() {
 
   document.getElementById('astreWelcome').style.display = 'none';
@@ -590,20 +607,8 @@ function showAstreAppHome() {
 
   document.querySelector('.card').style.display = 'none';
 
-}
-setAstreActiveNav('navHome');
-</script>
-  <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./service-worker.js')
-      .then(function(registration) {
-        console.log('ASTRE PWA Service Worker Registered:', registration.scope);
-      })
-      .catch(function(error) {
-        console.error('ASTRE PWA Registration Failed:', error);
-      });
-  });
+  setAstreActiveNav('navHome');
+
 }
 
 /* ASTRE BOTTOM NAVIGATION */
